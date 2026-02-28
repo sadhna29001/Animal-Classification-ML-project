@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Image ML Prediction</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐾 Animal Image ML Prediction</h1>
+            <p>Train your model with images and make predictions</p>
+        </header>
+
+        <!-- Model Status -->
+        <div class="card" id="model-status">
+            <h2>📊 Model Status</h2>
+            <div id="status-content">
+                <p class="status-text">No model trained yet</p>
+            </div>
+        </div>
+
+        <!-- Step 1: Upload Images -->
+        <div class="card">
+            <h2>1️⃣ Upload Training Images</h2>
+            <p class="description">Upload images for each animal class. Upload multiple images per animal for better accuracy.</p>
+            <div class="upload-section">
+                <label for="class-name">Animal Class Name:</label>
+                <input type="text" id="class-name" placeholder="e.g., dog, cat, bird, etc.">
+                
+                <label for="image-files">Select Images (supports JPG, PNG, GIF, BMP, AVIF, WebP):</label>
+                <input type="file" id="image-files" accept="image/*,.avif,.webp" multiple>
+                
+                <div id="image-preview" class="image-preview"></div>
+                
+                <button onclick="uploadImages()" class="btn btn-primary">Upload Images</button>
+                <button onclick="clearData()" class="btn btn-danger">Clear All Data</button>
+            </div>
+            <div id="upload-result" class="result-box"></div>
+        </div>
+
+        <!-- Step 2: Train Model -->
+        <div class="card">
+            <h2>2️⃣ Train Model</h2>
+            <p class="description">Train a machine learning model using computer vision features. Requires at least 2 classes and 10 images total. Training is fast (10-30 seconds).</p>
+            <div class="train-section">
+                <button onclick="trainModel()" class="btn btn-success">Train Model</button>
+                <div id="training-progress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                    <span class="progress-text">Training...</span>
+                </div>
+            </div>
+            <div id="train-result" class="result-box"></div>
+        </div>
+
+        <!-- Step 3: Make Predictions -->
+        <div class="card">
+            <h2>3️⃣ Make Predictions</h2>
+            <p class="description">Upload an image to predict which animal it is.</p>
+            <div class="predict-section">
+                <input type="file" id="predict-image" accept="image/*,.avif,.webp">
+                <div id="predict-preview" class="predict-preview"></div>
+                <button onclick="makePrediction()" class="btn btn-primary">🔮 Predict Animal</button>
+            </div>
+            <div id="prediction-result" class="result-box"></div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="card info-card">
+            <h3>💡 How to Use</h3>
+            <div class="instructions">
+                <h4>Step 1: Collect Images</h4>
+                <p>Gather images of different animals from your device or download from the internet.</p>
+                
+                <h4>Step 2: Upload by Class</h4>
+                <p>For each animal type, enter the animal name and select 5-20 images, then click "Upload Images". Repeat for other animals.</p>
+                
+                <h4>Step 3: Train</h4>
+                <p>Once you have at least 2 classes with multiple images each, click "Train Model". Training is fast (10-30 seconds).</p>
+                
+                <h4>Step 4: Predict</h4>
+                <p>Upload a new image to see what animal the model thinks it is!</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built with Flask, scikit-learn & Computer Vision | Deploy on Render</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
